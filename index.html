@@ -3,292 +3,271 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ultimate Professional Resume Builder</title>
+<title>BLACKMOON 2.5 Resume Builder</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root {
-  --light-bg:#f0f4f8; --light-card:#fff; --light-text:#111;
-  --accent:#3b82f6;
-  --dark-bg:#0f172a; --dark-card:#1e293b; --dark-text:#fff;
-  --colorful-bg:#fff0f5; --colorful-accent:#ec4899;
+:root{
+  --accent:#2563eb;
+  --dark:#111827;
 }
 
 body{
-  margin:0; font-family:'Poppins',sans-serif; background:var(--light-bg); color:var(--light-text);
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:#f3f4f6;
 }
 
 header{
-  display:flex; justify-content:space-between; align-items:center;
-  padding:20px 40px; background:var(--accent); color:white;
+  background:var(--accent);
+  color:white;
+  padding:20px;
 }
 
-header h1{margin:0;}
-header select{padding:8px 12px; border-radius:6px; border:none;}
-
-.container{display:flex; flex-wrap:wrap; padding:20px 40px; gap:20px;}
-
-.form-container, .preview-container{
-  flex:1 1 400px; background:var(--light-card); padding:20px;
-  border-radius:15px; box-shadow:0 5px 20px rgba(0,0,0,0.1); max-height:90vh; overflow-y:auto;
+.container{
+  display:flex;
+  gap:20px;
+  padding:20px;
+  flex-wrap:wrap;
 }
 
-h2{color:var(--accent); margin-top:0;}
-input,textarea,button,select{width:100%;padding:10px;margin:5px 0 15px 0;border-radius:8px;border:1px solid #ccc;font-family:inherit;}
-textarea{resize: vertical;}
-button{background:var(--accent);color:white;border:none;cursor:pointer;font-weight:bold;transition:0.3s;}
-button:hover{background:#2563eb;}
-
-#resumePreview{
-  padding:20px;border:1px solid #ccc;border-radius:15px; min-height:500px;
+.form-box{
+  flex:1 1 350px;
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  max-height:90vh;
+  overflow-y:auto;
 }
 
-.resume-section{margin-bottom:20px;}
-.resume-section h3{color:var(--accent); margin-bottom:5px;}
-.skill, .project, .edu, .exp{background:#e0f2fe; padding:5px 10px; border-radius:8px; display:inline-block; margin:3px;}
-.skill-bar{background:#ddd; border-radius:8px; height:10px; margin:5px 0;}
-.skill-fill{height:100%; border-radius:8px; background:var(--accent); text-align:right; color:white; font-size:0.7rem; padding-right:3px;}
-
-.dark-theme body{background:var(--dark-bg); color:var(--dark-text);}
-.dark-theme .form-container, .dark-theme .preview-container{background:var(--dark-card);}
-.dark-theme .skill, .dark-theme .project, .dark-theme .edu, .dark-theme .exp{background:#2563eb; color:white;}
-
-.colorful-theme body{background:var(--colorful-bg);}
-.colorful-theme .form-container, .colorful-theme .preview-container{background:#fff0f5;}
-.colorful-theme .skill, .colorful-theme .project, .colorful-theme .edu, .colorful-theme .exp{background:var(--colorful-accent); color:white;}
-
-
-.signature-container {
-  display: flex;
-  justify-content: center;
-  margin: 40px 0;
+.preview-box{
+  flex:1 1 650px;
+  display:flex;
+  justify-content:center;
 }
 
-.signature {
-  font-family: 'Great Vibes', cursive; /* elegant cursive font */
-  font-size: 3rem;
-  color: #3b82f6;
-  position: relative;
-  display: inline-block;
-  cursor: pointer;
-  transition: transform 0.3s, color 0.3s;
+/* A4 */
+#resume{
+  width:210mm;
+  min-height:297mm;
+  background:white;
+  display:flex;
+  box-shadow:0 5px 20px rgba(0,0,0,0.15);
 }
 
-.signature:hover {
-  color: #2563eb;
-  transform: scale(1.1) rotate(-2deg);
+/* Sidebar */
+.sidebar{
+  width:30%;
+  background:var(--dark);
+  color:white;
+  padding:25px;
 }
 
-/* Optional underline animation */
-.signature::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -5px;
-  width: 100%;
-  height: 2px;
-  background-color: #3b82f6;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s ease;
+.sidebar img{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:15px;
 }
 
-.signature:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.content{
+  width:70%;
+  padding:30px;
 }
 
+.section{
+  margin-bottom:20px;
+}
+
+.section h3{
+  border-bottom:2px solid var(--accent);
+  padding-bottom:5px;
+  margin-bottom:10px;
+}
+
+input,textarea,button{
+  width:100%;
+  padding:8px;
+  margin:6px 0;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+button{
+  background:var(--accent);
+  color:white;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:hover{
+  opacity:0.9;
+}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 </head>
+
 <body>
-    <div class="signature-container">
-  <span class="signature">Kaja</span>
-</div>
 
 <header>
-  <h1>BLACKMOON RESUME MAKER
-  </h1>
-  <select id="themeSelect">
-    <option value="light">Light Theme</option>
-    <option value="dark">Dark Theme</option>
-    <option value="colorful">Colorful Theme</option>
-  </select>
+<h2>BLACKMOON 2.5 PRO</h2>
 </header>
 
 <div class="container">
-  <div class="form-container">
-    <h2>Personal Info</h2>
-    <input type="text" id="fullName" placeholder="Full Name">
-    <input type="text" id="role" placeholder="Role / Title">
-    <input type="text" id="email" placeholder="Email">
-    <input type="text" id="phone" placeholder="Phone">
-    <input type="file" id="profilePic">
-    <textarea id="summary" placeholder="Professional Summary" rows="3"></textarea>
 
-    <h2>Skills</h2>
-    <div id="skillsList"></div>
-    <input type="text" id="skillInput" placeholder="Skill Name">
-    <input type="number" id="skillLevel" placeholder="Skill Level (%)" min="0" max="100">
-    <button onclick="addSkill()">Add Skill</button>
+<div class="form-box">
 
-    <h2>Projects</h2>
-    <div id="projectsList"></div>
-    <input type="text" id="projectName" placeholder="Project Name">
-    <input type="text" id="projectDesc" placeholder="Project Description">
-    <button onclick="addProject()">Add Project</button>
+<h3>Personal Info</h3>
+<input type="text" id="name" placeholder="Full Name">
+<input type="text" id="role" placeholder="Role">
+<input type="text" id="email" placeholder="Email">
+<input type="text" id="phone" placeholder="Phone">
+<input type="text" id="linkedin" placeholder="LinkedIn URL">
+<input type="text" id="github" placeholder="GitHub URL">
+<input type="file" id="photo">
 
-    <h2>Education</h2>
-    <div id="educationList"></div>
-    <input type="text" id="eduName" placeholder="Institution Name">
-    <input type="text" id="eduDegree" placeholder="Degree / Course">
-    <input type="text" id="eduYear" placeholder="Year or Duration">
-    <button onclick="addEducation()">Add Education</button>
+<h3>Summary</h3>
+<textarea id="summary"></textarea>
 
-    <h2>Work Experience</h2>
-    <div id="experienceList"></div>
-    <input type="text" id="expCompany" placeholder="Company Name">
-    <input type="text" id="expRole" placeholder="Role / Position">
-    <input type="text" id="expDuration" placeholder="Duration">
-    <textarea id="expDesc" placeholder="Description" rows="2"></textarea>
-    <button onclick="addExperience()">Add Experience</button>
+<h3>Education</h3>
+<input type="text" id="eduInput" placeholder="Degree - Institution - Year">
+<button onclick="addItem('edu')">Add Education</button>
 
-    <button onclick="generatePDF()">Download Resume PDF</button>
-  </div>
+<h3>Projects</h3>
+<input type="text" id="projectInput" placeholder="Project Title - Description">
+<button onclick="addItem('project')">Add Project</button>
 
-  <div class="preview-container">
-    <h2>Resume Preview</h2>
-    <div id="resumePreview">
-      <div style="display:flex; align-items:center; gap:15px;">
-        <img id="previewPic" src="" alt="" style="width:80px; height:80px; border-radius:50%; display:none;">
-        <div>
-          <h1 id="previewName">Your Name</h1>
-          <h3 id="previewRole">Your Role</h3>
-        </div>
-      </div>
-      <p id="previewEmail"></p>
-      <p id="previewPhone"></p>
-      <div class="resume-section"><h3>Professional Summary</h3><p id="previewSummary"></p></div>
-      <div class="resume-section"><h3>Skills</h3><div id="previewSkills"></div></div>
-      <div class="resume-section"><h3>Projects</h3><div id="previewProjects"></div></div>
-      <div class="resume-section"><h3>Education</h3><div id="previewEducation"></div></div>
-      <div class="resume-section"><h3>Work Experience</h3><div id="previewExperience"></div></div>
-    </div>
-  </div>
+<h3>Certifications</h3>
+<input type="text" id="certInput" placeholder="Certification Name">
+<button onclick="addItem('cert')">Add Certification</button>
+
+<h3>Languages</h3>
+<input type="text" id="langInput" placeholder="Language">
+<button onclick="addItem('lang')">Add Language</button>
+
+<h3>Achievements</h3>
+<input type="text" id="achInput" placeholder="Achievement">
+<button onclick="addItem('ach')">Add Achievement</button>
+
+<button onclick="generatePDF()">Download PDF</button>
+
+</div>
+
+<div class="preview-box">
+<div id="resume">
+
+<div class="sidebar">
+<img id="previewPhoto">
+<h2 id="pname">Your Name</h2>
+<p id="prole"></p>
+<p id="pemail"></p>
+<p id="pphone"></p>
+<p id="plinkedin"></p>
+<p id="pgithub"></p>
+
+<div class="section" id="langSection" style="display:none;">
+<h3>Languages</h3>
+<ul id="plang"></ul>
+</div>
+</div>
+
+<div class="content">
+
+<div class="section" id="summarySection" style="display:none;">
+<h3>Professional Summary</h3>
+<p id="psummary"></p>
+</div>
+
+<div class="section" id="eduSection" style="display:none;">
+<h3>Education</h3>
+<ul id="pedu"></ul>
+</div>
+
+<div class="section" id="projectSection" style="display:none;">
+<h3>Projects</h3>
+<ul id="pproject"></ul>
+</div>
+
+<div class="section" id="certSection" style="display:none;">
+<h3>Certifications</h3>
+<ul id="pcert"></ul>
+</div>
+
+<div class="section" id="achSection" style="display:none;">
+<h3>Achievements</h3>
+<ul id="pach"></ul>
+</div>
+
+</div>
+
+</div>
+</div>
+
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
 <script>
-// Theme switch
-document.getElementById('themeSelect').addEventListener('change', e=>{
-  document.body.classList.remove('dark-theme','colorful-theme');
-  if(e.target.value==='dark') document.body.classList.add('dark-theme');
-  else if(e.target.value==='colorful') document.body.classList.add('colorful-theme');
-});
-
-// Personal Info
-document.getElementById('fullName').addEventListener('input', e=>document.getElementById('previewName').textContent=e.target.value||"Your Name");
-document.getElementById('role').addEventListener('input', e=>document.getElementById('previewRole').textContent=e.target.value||"Your Role");
-document.getElementById('email').addEventListener('input', e=>document.getElementById('previewEmail').textContent=e.target.value);
-document.getElementById('phone').addEventListener('input', e=>document.getElementById('previewPhone').textContent=e.target.value);
-document.getElementById('summary').addEventListener('input', e=>document.getElementById('previewSummary').textContent=e.target.value);
-
-// Profile Pic
-document.getElementById('profilePic').addEventListener('change', e=>{
-  const file = e.target.files[0];
-  if(file){
-    const reader = new FileReader();
-    reader.onload = function(evt){
-      const img=document.getElementById('previewPic');
-      img.src=evt.target.result; img.style.display='block';
-    }
-    reader.readAsDataURL(file);
+// Live basic info
+["name","role","email","phone","linkedin","github"].forEach(id=>{
+  document.getElementById(id).oninput=function(){
+    document.getElementById("p"+id).textContent=this.value;
   }
 });
 
-// Skills
-let skills=[];
-function addSkill(){
-  const name=document.getElementById('skillInput').value.trim();
-  const level=parseInt(document.getElementById('skillLevel').value);
-  if(!name || !level) return;
-  skills.push({name,level});
-  updateSkills();
-  document.getElementById('skillInput').value=''; document.getElementById('skillLevel').value='';
-}
-function updateSkills(){
-  const div=document.getElementById('previewSkills'); div.innerHTML='';
-  skills.forEach(s=>{
-    const wrapper=document.createElement('div');
-    const label=document.createElement('span'); label.textContent=s.name;
-    const bar=document.createElement('div'); bar.className='skill-bar';
-    const fill=document.createElement('div'); fill.className='skill-fill'; fill.style.width=s.level+'%'; fill.textContent=s.level+'%';
-    bar.appendChild(fill); wrapper.appendChild(label); wrapper.appendChild(bar);
-    div.appendChild(wrapper);
-  });
+// Summary
+document.getElementById("summary").oninput=function(){
+  if(this.value.trim()!=""){
+    summarySection.style.display="block";
+    psummary.textContent=this.value;
+  }
+};
+
+// Photo
+document.getElementById("photo").addEventListener("change",function(e){
+  const reader=new FileReader();
+  reader.onload=function(){
+    previewPhoto.src=reader.result;
+  }
+  reader.readAsDataURL(e.target.files[0]);
+});
+
+// Dynamic add function
+function addItem(type){
+  const map={
+    edu:["eduInput","pedu","eduSection"],
+    project:["projectInput","pproject","projectSection"],
+    cert:["certInput","pcert","certSection"],
+    lang:["langInput","plang","langSection"],
+    ach:["achInput","pach","achSection"]
+  };
+
+  const input=document.getElementById(map[type][0]);
+  if(!input.value)return;
+
+  document.getElementById(map[type][2]).style.display="block";
+
+  const li=document.createElement("li");
+  li.textContent=input.value;
+  document.getElementById(map[type][1]).appendChild(li);
+
+  input.value="";
 }
 
-// Projects
-let projects=[];
-function addProject(){
-  const name=document.getElementById('projectName').value.trim();
-  const desc=document.getElementById('projectDesc').value.trim();
-  if(!name || !desc) return;
-  projects.push({name,desc});
-  updateProjects();
-  document.getElementById('projectName').value=''; document.getElementById('projectDesc').value='';
-}
-function updateProjects(){
-  const div=document.getElementById('previewProjects'); div.innerHTML='';
-  projects.forEach(p=>{
-    const elem=document.createElement('div'); elem.className='project';
-    elem.innerHTML=`<strong>${p.name}:</strong> ${p.desc}`;
-    div.appendChild(elem);
-  });
-}
-
-// Education
-let education=[];
-function addEducation(){
-  const name=document.getElementById('eduName').value.trim();
-  const degree=document.getElementById('eduDegree').value.trim();
-  const year=document.getElementById('eduYear').value.trim();
-  if(!name||!degree||!year) return;
-  education.push({name,degree,year});
-  updateEducation();
-  document.getElementById('eduName').value=''; document.getElementById('eduDegree').value=''; document.getElementById('eduYear').value='';
-}
-function updateEducation(){
-  const div=document.getElementById('previewEducation'); div.innerHTML='';
-  education.forEach(e=>{
-    const elem=document.createElement('div'); elem.className='edu';
-    elem.textContent=`${e.degree} at ${e.name} (${e.year})`; div.appendChild(elem);
-  });
-}
-
-// Experience
-let experience=[];
-function addExperience(){
-  const company=document.getElementById('expCompany').value.trim();
-  const role=document.getElementById('expRole').value.trim();
-  const duration=document.getElementById('expDuration').value.trim();
-  const desc=document.getElementById('expDesc').value.trim();
-  if(!company||!role||!duration||!desc) return;
-  experience.push({company,role,duration,desc});
-  updateExperience();
-  document.getElementById('expCompany').value=''; document.getElementById('expRole').value=''; document.getElementById('expDuration').value=''; document.getElementById('expDesc').value='';
-}
-function updateExperience(){
-  const div=document.getElementById('previewExperience'); div.innerHTML='';
-  experience.forEach(e=>{
-    const elem=document.createElement('div'); elem.className='exp';
-    elem.innerHTML=`<strong>${e.role}</strong> at ${e.company} (${e.duration})<br>${e.desc}`;
-    div.appendChild(elem);
-  });
-}
-
-// Download PDF
+// PDF
 function generatePDF(){
-  const element=document.getElementById('resumePreview');
-  html2pdf().set({margin:0.5, filename:'Resume.pdf', html2canvas:{scale:2}}).from(element).save();
+  setTimeout(()=>{
+    html2pdf().set({
+      margin:0,
+      filename:"BLACKMOON_Resume_Pro.pdf",
+      image:{type:"jpeg",quality:1},
+      html2canvas:{scale:2,scrollY:0},
+      jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
+    }).from(document.getElementById("resume")).save();
+  },500);
 }
 </script>
 
